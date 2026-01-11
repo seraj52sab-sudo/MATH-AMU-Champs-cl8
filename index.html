@@ -1,0 +1,1033 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integral School - Advanced Math Class 8 Test</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Simplified PDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.5.3/jspdf.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .header-container {
+            background: linear-gradient(90deg, #1a2980, #26d0ce);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 5px solid #ffdd40;
+        }
+        .header-container h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .header-container h2 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #ffdd40;
+        }
+        .header-container h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.15);
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 50px;
+        }
+        .contact-box {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 15px;
+            display: inline-block;
+        }
+        .contact-box div {
+            margin: 8px 0;
+            font-size: 1.1rem;
+        }
+        .timer-box {
+            background: #ff4757;
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 20px auto;
+            width: 200px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.5);
+        }
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .question {
+            background: #f8f9fa;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            border-left: 6px solid #1a2980;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .question p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #1a2980;
+        }
+        .options label {
+            display: block;
+            background: #eef2ff;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        .options label:hover {
+            background: #dbe4ff;
+            border-color: #1a2980;
+        }
+        .options input {
+            margin-right: 15px;
+            transform: scale(1.3);
+        }
+        .submit-btn, .download-btn {
+            background: linear-gradient(90deg, #1a2980, #26d0ce);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            display: block;
+            margin: 40px auto;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(38, 208, 206, 0.4);
+        }
+        .submit-btn:hover, .download-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(38, 208, 206, 0.6);
+        }
+        .download-btn {
+            background: linear-gradient(90deg, #FF416C, #FF4B2B);
+            margin: 20px auto;
+        }
+        .user-info {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .user-info h2 {
+            color: #1a2980;
+            margin-bottom: 25px;
+        }
+        .user-info input {
+            width: 80%;
+            max-width: 400px;
+            padding: 15px;
+            margin: 15px auto;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            display: block;
+        }
+        .score-card {
+            display: none;
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            color: white;
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            margin: 30px auto;
+            max-width: 700px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .score-card h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #ffdd40;
+        }
+        .score-card .score {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 20px 0;
+            color: white;
+        }
+        .score-card .percentage {
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+        .feedback {
+            font-size: 1.2rem;
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+        }
+        .incorrect-list {
+            background: #fff5f5;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px auto;
+            max-width: 800px;
+            border-left: 6px solid #ff4757;
+            display: none;
+        }
+        .incorrect-list h3 {
+            color: #ff4757;
+            margin-bottom: 20px;
+        }
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 25px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s;
+        }
+        .whatsapp-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(37, 211, 102, 0.6);
+        }
+        .whatsapp-btn img {
+            width: 28px;
+            height: 28px;
+        }
+        .answer-key {
+            display: none;
+            background: #f1f8ff;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 2px dashed #1a2980;
+        }
+        .answer-key h3 {
+            color: #1a2980;
+            margin-bottom: 20px;
+        }
+        .key-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .key-table td, .key-table th {
+            border: 1px solid #b2d4ff;
+            padding: 12px;
+            text-align: center;
+        }
+        
+        @media (max-width: 768px) {
+            .header-container h1 { font-size: 2rem; }
+            .question { padding: 20px; }
+            .form-container { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-container">
+        <h1>INTEGRAL SCHOOL PAHLAM</h1>
+        <h2>Simri Bakhtiyarpur Saharsa</h2>
+        <h3>AMU CHAMPS for Class 9th</h3>
+        <h3>Advanced Math Questions (Class 8)</h3>
+        <h3>Teacher: Md Seraj Ahmad</h3>
+        <div class="contact-box">
+            <div>📧 Email: seraj52.sab@gmail.com</div>
+            <div>📱 Mobile: 9576739852</div>
+        </div>
+    </div>
+
+    <div class="timer-box" id="timer">
+        00:55:00
+    </div>
+
+    <form id="examForm" class="form-container">
+        <!-- Question 1 -->
+        <div class="question">
+            <p>1. If \( x + \frac{1}{x} = 5 \), then the value of \( x^4 + \frac{1}{x^4} \) is:</p>
+            <div class="options">
+                <label><input type="radio" name="q1" value="a"> (a) 625</label>
+                <label><input type="radio" name="q1" value="b"> (b) 527</label>
+                <label><input type="radio" name="q1" value="c"> (c) 529</label>
+                <label><input type="radio" name="q1" value="d"> (d) 623</label>
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question">
+            <p>2. A sum of money at compound interest amounts to Rs 672 in 2 years and to Rs 714 in 3 years. The rate of interest is:</p>
+            <div class="options">
+                <label><input type="radio" name="q2" value="a"> (a) 5%</label>
+                <label><input type="radio" name="q2" value="b"> (b) 6%</label>
+                <label><input type="radio" name="q2" value="c"> (c) 6.25%</label>
+                <label><input type="radio" name="q2" value="d"> (d) 10%</label>
+            </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question">
+            <p>3. If \( 3^{(x-y)} = 27 \) and \( 3^{(x+y)} = 243 \), then x is equal to:</p>
+            <div class="options">
+                <label><input type="radio" name="q3" value="a"> (a) 2</label>
+                <label><input type="radio" name="q3" value="b"> (b) 3</label>
+                <label><input type="radio" name="q3" value="c"> (c) 4</label>
+                <label><input type="radio" name="q3" value="d"> (d) 5</label>
+            </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question">
+            <p>4. The internal measures of a cuboidal room are \( 12\text{m} \times 8\text{m} \times 4\text{m} \). Find the total cost of whitewashing all four walls and the ceiling at Rs 5 per m²:</p>
+            <div class="options">
+                <label><input type="radio" name="q4" value="a"> (a) Rs 1280</label>
+                <label><input type="radio" name="q4" value="b"> (b) Rs 1440</label>
+                <label><input type="radio" name="q4" value="c"> (c) Rs 1200</label>
+                <label><input type="radio" name="q4" value="d"> (d) Rs 1540</label>
+            </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question">
+            <p>5. A polyhedral solid has 12 vertices and 30 edges. According to Euler's formula, how many faces does it have?</p>
+            <div class="options">
+                <label><input type="radio" name="q5" value="a"> (a) 18</label>
+                <label><input type="radio" name="q5" value="b"> (b) 20</label>
+                <label><input type="radio" name="q5" value="c"> (c) 22</label>
+                <label><input type="radio" name="q5" value="d"> (d) 16</label>
+            </div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question">
+            <p>6. Find the value of \( \sqrt[3]{-2744} \):</p>
+            <div class="options">
+                <label><input type="radio" name="q6" value="a"> (a) -14</label>
+                <label><input type="radio" name="q6" value="b"> (b) -16</label>
+                <label><input type="radio" name="q6" value="c"> (c) 14</label>
+                <label><input type="radio" name="q6" value="d"> (d) -24</label>
+            </div>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="question">
+            <p>7. In a regular polygon, the ratio between each interior angle and each exterior angle is 3:1. The number of sides is:</p>
+            <div class="options">
+                <label><input type="radio" name="q7" value="a"> (a) 6</label>
+                <label><input type="radio" name="q7" value="b"> (b) 8</label>
+                <label><input type="radio" name="q7" value="c"> (c) 10</label>
+                <label><input type="radio" name="q7" value="d"> (d) 12</label>
+            </div>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="question">
+            <p>8. Evaluate: \( \sqrt{10 + \sqrt{25 + \sqrt{108 + \sqrt{154 + \sqrt{225}}}}} \)</p>
+            <div class="options">
+                <label><input type="radio" name="q8" value="a"> (a) 4</label>
+                <label><input type="radio" name="q8" value="b"> (b) 6</label>
+                <label><input type="radio" name="q8" value="c"> (c) 8</label>
+                <label><input type="radio" name="q8" value="d"> (d) 10</label>
+            </div>
+        </div>
+
+        <!-- Question 9 -->
+        <div class="question">
+            <p>9. Factorize \( x^4 - 625 \). Which of the following is NOT a factor?</p>
+            <div class="options">
+                <label><input type="radio" name="q9" value="a"> (a) x-5</label>
+                <label><input type="radio" name="q9" value="b"> (b) x+5</label>
+                <label><input type="radio" name="q9" value="c"> (c) x²+25</label>
+                <label><input type="radio" name="q9" value="d"> (d) x²-25x</label>
+            </div>
+        </div>
+
+        <!-- Question 10 -->
+        <div class="question">
+            <p>10. Tap A can fill a tank in 6 hours, and Tap B can empty it in 9 hours. If both are opened together, the tank will be full in:</p>
+            <div class="options">
+                <label><input type="radio" name="q10" value="a"> (a) 12 hours</label>
+                <label><input type="radio" name="q10" value="b"> (b) 15 hours</label>
+                <label><input type="radio" name="q10" value="c"> (c) 18 hours</label>
+                <label><input type="radio" name="q10" value="d"> (d) 3 hours</label>
+            </div>
+        </div>
+
+        <!-- Question 11 -->
+        <div class="question">
+            <p>11. Smallest number by which 675 must be multiplied to obtain a perfect cube is:</p>
+            <div class="options">
+                <label><input type="radio" name="q11" value="a"> (a) 3</label>
+                <label><input type="radio" name="q11" value="b"> (b) 5</label>
+                <label><input type="radio" name="q11" value="c"> (c) 2</label>
+                <label><input type="radio" name="q11" value="d"> (d) 25</label>
+            </div>
+        </div>
+
+        <!-- Question 12 -->
+        <div class="question">
+            <p>12. Solve for x: \( 2^{3x-1} + 10 \div 7 = 6 \):</p>
+            <div class="options">
+                <label><input type="radio" name="q12" value="a"> (a) 2</label>
+                <label><input type="radio" name="q12" value="b"> (b) 1</label>
+                <label><input type="radio" name="q12" value="c"> (c) 3</label>
+                <label><input type="radio" name="q12" value="d"> (d) 0</label>
+            </div>
+        </div>
+
+        <!-- Question 13 -->
+        <div class="question">
+            <p>13. A shopkeeper marks goods 20% above CP and allows 10% discount. His gain percent is:</p>
+            <div class="options">
+                <label><input type="radio" name="q13" value="a"> (a) 10%</label>
+                <label><input type="radio" name="q13" value="b"> (b) 8%</label>
+                <label><input type="radio" name="q13" value="c"> (c) 12%</label>
+                <label><input type="radio" name="q13" value="d"> (d) 5%</label>
+            </div>
+        </div>
+
+        <!-- Question 14 -->
+        <div class="question">
+            <p>14. If \( x^2 + \frac{1}{x^2} = 27 \), then the value of \( x - \frac{1}{x} \) is:</p>
+            <div class="options">
+                <label><input type="radio" name="q14" value="a"> (a) 5</label>
+                <label><input type="radio" name="q14" value="b"> (b) 25</label>
+                <label><input type="radio" name="q14" value="c"> (c) 7</label>
+                <label><input type="radio" name="q14" value="d"> (d) \( \sqrt{29} \)</label>
+            </div>
+        </div>
+
+        <!-- Question 15 -->
+        <div class="question">
+            <p>15. A sum of money doubles itself in 8 years at Simple Interest. In how many years will it become 4 times itself?</p>
+            <div class="options">
+                <label><input type="radio" name="q15" value="a"> (a) 16 years</label>
+                <label><input type="radio" name="q15" value="b"> (b) 24 years</label>
+                <label><input type="radio" name="q15" value="c"> (c) 32 years</label>
+                <label><input type="radio" name="q15" value="d"> (d) 20 years</label>
+            </div>
+        </div>
+
+        <!-- Question 16 -->
+        <div class="question">
+            <p>16. The area of a trapezium is \( 480\text{ cm}^2 \), the distance between parallel sides is 15 cm and one parallel side is 20 cm. The other side is:</p>
+            <div class="options">
+                <label><input type="radio" name="q16" value="a"> (a) 44 cm</label>
+                <label><input type="radio" name="q16" value="b"> (b) 34 cm</label>
+                <label><input type="radio" name="q16" value="c"> (c) 54 cm</label>
+                <label><input type="radio" name="q16" value="d"> (d) 24 cm</label>
+            </div>
+        </div>
+
+        <!-- Question 17 -->
+        <div class="question">
+            <p>17. If \( 5^{x-3} \cdot 3^{2x-8} = 225 \), then the value of x is:</p>
+            <div class="options">
+                <label><input type="radio" name="q17" value="a"> (a) 3</label>
+                <label><input type="radio" name="q17" value="b"> (b) 4</label>
+                <label><input type="radio" name="q17" value="c"> (c) 5</label>
+                <label><input type="radio" name="q17" value="d"> (d) 2</label>
+            </div>
+        </div>
+
+        <!-- Question 18 -->
+        <div class="question">
+            <p>18. A group of 120 men had provisions for 200 days. After 5 days, 30 men died. How long will the remaining food last?</p>
+            <div class="options">
+                <label><input type="radio" name="q18" value="a"> (a) 260 days</label>
+                <label><input type="radio" name="q18" value="b"> (b) 250 days</label>
+                <label><input type="radio" name="q18" value="c"> (c) 200 days</label>
+                <label><input type="radio" name="q18" value="d"> (d) 220 days</label>
+            </div>
+        </div>
+
+        <!-- Question 19 -->
+        <div class="question">
+            <p>19. The ratio of volumes of two cubes is 8:27. What is the ratio of their surface areas?</p>
+            <div class="options">
+                <label><input type="radio" name="q19" value="a"> (a) 2:3</label>
+                <label><input type="radio" name="q19" value="b"> (b) 4:9</label>
+                <label><input type="radio" name="q19" value="c"> (c) 16:81</label>
+                <label><input type="radio" name="q19" value="d"> (d) 8:27</label>
+            </div>
+        </div>
+
+        <!-- Question 20 -->
+        <div class="question">
+            <p>20. The sum of digits of a two-digit number is 9. If 27 is added to the number, digits are reversed. The number is:</p>
+            <div class="options">
+                <label><input type="radio" name="q20" value="a"> (a) 36</label>
+                <label><input type="radio" name="q20" value="b"> (b) 63</label>
+                <label><input type="radio" name="q20" value="c"> (c) 45</label>
+                <label><input type="radio" name="q20" value="d"> (d) 27</label>
+            </div>
+        </div>
+
+        <!-- Question 21 -->
+        <div class="question">
+            <p>21. A rectangular paper \( 22\text{cm} \times 10\text{cm} \) is rolled along its length to form a cylinder. The volume is:</p>
+            <div class="options">
+                <label><input type="radio" name="q21" value="a"> (a) 385 cm³</label>
+                <label><input type="radio" name="q21" value="b"> (b) 1540 cm³</label>
+                <label><input type="radio" name="q21" value="c"> (c) 308 cm³</label>
+                <label><input type="radio" name="q21" value="d"> (d) 440 cm³</label>
+            </div>
+        </div>
+
+        <!-- Question 22 -->
+        <div class="question">
+            <p>22. If A:B = 2:3 and B:C = 4:5, then A:B:C is:</p>
+            <div class="options">
+                <label><input type="radio" name="q22" value="a"> (a) 8:12:15</label>
+                <label><input type="radio" name="q22" value="b"> (b) 2:4:5</label>
+                <label><input type="radio" name="q22" value="c"> (c) 6:8:10</label>
+                <label><input type="radio" name="q22" value="d"> (d) 8:10:12</label>
+            </div>
+        </div>
+
+        <!-- Question 23 -->
+        <div class="question">
+            <p>23. Factorize \( a^2 + 2ab + b^2 - c^2 \):</p>
+            <div class="options">
+                <label><input type="radio" name="q23" value="a"> (a) (a+b-c)(a+b+c)</label>
+                <label><input type="radio" name="q23" value="b"> (b) (a-b-c)(a-b+c)</label>
+                <label><input type="radio" name="q23" value="c"> (c) (a+b+c)²</label>
+                <label><input type="radio" name="q23" value="d"> (d) (a+b-c)²</label>
+            </div>
+        </div>
+
+        <!-- Question 24 -->
+        <div class="question">
+            <p>24. If x and y vary inversely and x=15 when y=6, find y when x=9:</p>
+            <div class="options">
+                <label><input type="radio" name="q24" value="a"> (a) 10</label>
+                <label><input type="radio" name="q24" value="b"> (b) 3.6</label>
+                <label><input type="radio" name="q24" value="c"> (c) 12</label>
+                <label><input type="radio" name="q24" value="d"> (d) 15</label>
+            </div>
+        </div>
+
+        <!-- Question 25 -->
+        <div class="question">
+            <p>25. The price of a TV is Rs 13,080 inclusive of 9% GST. What was the price before GST?</p>
+            <div class="options">
+                <label><input type="radio" name="q25" value="a"> (a) Rs 12,000</label>
+                <label><input type="radio" name="q25" value="b"> (b) Rs 11,500</label>
+                <label><input type="radio" name="q25" value="c"> (c) Rs 12,500</label>
+                <label><input type="radio" name="q25" value="d"> (d) Rs 12,200</label>
+            </div>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="submitTest()">Submit Test</button>
+    </form>
+
+    <div id="userInfo" class="user-info">
+        <h2>Enter Your Details</h2>
+        <input type="text" id="studentName" placeholder="Enter Your Full Name" required>
+        <input type="tel" id="studentMobile" placeholder="Enter Your Mobile Number" pattern="[0-9]{10}" required>
+        <input type="text" id="studentRoll" placeholder="Enter Your Roll Number" required>
+        <button type="button" class="submit-btn" onclick="showScore()">Submit Details & View Score</button>
+    </div>
+
+    <div id="scoreCard" class="score-card">
+        <h2>Test Result</h2>
+        <div id="scoreDisplay" class="score">0/25</div>
+        <div id="percentageDisplay" class="percentage">0%</div>
+        <div id="feedback" class="feedback"></div>
+        <button class="whatsapp-btn" onclick="shareOnWhatsApp()">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+            Share Score on WhatsApp
+        </button>
+        <button class="download-btn" onclick="generatePDF()">
+            📥 Download PDF Report
+        </button>
+    </div>
+
+    <div id="incorrectList" class="incorrect-list">
+        <h3>Incorrect & Unattempted Questions List</h3>
+        <div id="incorrectQuestions"></div>
+    </div>
+
+    <div id="answerKey" class="answer-key">
+        <h3>Answer Key</h3>
+        <table class="key-table">
+            <tr><th>Q</th><th>Ans</th><th>Q</th><th>Ans</th><th>Q</th><th>Ans</th><th>Q</th><th>Ans</th><th>Q</th><th>Ans</th></tr>
+            <tr><td>1</td><td>b</td><td>6</td><td>a</td><td>11</td><td>b</td><td>16</td><td>a</td><td>21</td><td>a</td></tr>
+            <tr><td>2</td><td>c</td><td>7</td><td>b</td><td>12</td><td>a</td><td>17</td><td>c</td><td>22</td><td>a</td></tr>
+            <tr><td>3</td><td>c</td><td>8</td><td>a</td><td>13</td><td>b</td><td>18</td><td>a</td><td>23</td><td>a</td></tr>
+            <tr><td>4</td><td>a</td><td>9</td><td>d</td><td>14</td><td>a</td><td>19</td><td>b</td><td>24</td><td>a</td></tr>
+            <tr><td>5</td><td>b</td><td>10</td><td>c</td><td>15</td><td>b</td><td>20</td><td>a</td><td>25</td><td>a</td></tr>
+        </table>
+    </div>
+
+    <script>
+        // Timer - 55 minutes (3300 seconds)
+        let timeLeft = 3300;
+        const timerElement = document.getElementById('timer');
+        let studentData = {};
+        
+        function updateTimer() {
+            const hours = Math.floor(timeLeft / 3600);
+            const minutes = Math.floor((timeLeft % 3600) / 60);
+            const seconds = timeLeft % 60;
+            timerElement.textContent = `${hours.toString().padStart(2,'0')}:${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                submitTest();
+            } else {
+                timeLeft--;
+            }
+        }
+        const timerInterval = setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // Answer Key
+        const answerKey = {
+            q1: 'b', q2: 'c', q3: 'c', q4: 'a', q5: 'b',
+            q6: 'a', q7: 'b', q8: 'a', q9: 'd', q10: 'c',
+            q11: 'b', q12: 'a', q13: 'b', q14: 'a', q15: 'b',
+            q16: 'a', q17: 'c', q18: 'a', q19: 'b', q20: 'a',
+            q21: 'a', q22: 'a', q23: 'a', q24: 'a', q25: 'a'
+        };
+
+        // Question options text
+        const optionTexts = {
+            q1: {a: "625", b: "527", c: "529", d: "623"},
+            q2: {a: "5%", b: "6%", c: "6.25%", d: "10%"},
+            q3: {a: "2", b: "3", c: "4", d: "5"},
+            q4: {a: "Rs 1280", b: "Rs 1440", c: "Rs 1200", d: "Rs 1540"},
+            q5: {a: "18", b: "20", c: "22", d: "16"},
+            q6: {a: "-14", b: "-16", c: "14", d: "-24"},
+            q7: {a: "6", b: "8", c: "10", d: "12"},
+            q8: {a: "4", b: "6", c: "8", d: "10"},
+            q9: {a: "x-5", b: "x+5", c: "x²+25", d: "x²-25x"},
+            q10: {a: "12 hours", b: "15 hours", c: "18 hours", d: "3 hours"},
+            q11: {a: "3", b: "5", c: "2", d: "25"},
+            q12: {a: "2", b: "1", c: "3", d: "0"},
+            q13: {a: "10%", b: "8%", c: "12%", d: "5%"},
+            q14: {a: "5", b: "25", c: "7", d: "√29"},
+            q15: {a: "16 years", b: "24 years", c: "32 years", d: "20 years"},
+            q16: {a: "44 cm", b: "34 cm", c: "54 cm", d: "24 cm"},
+            q17: {a: "3", b: "4", c: "5", d: "2"},
+            q18: {a: "260 days", b: "250 days", c: "200 days", d: "220 days"},
+            q19: {a: "2:3", b: "4:9", c: "16:81", d: "8:27"},
+            q20: {a: "36", b: "63", c: "45", d: "27"},
+            q21: {a: "385 cm³", b: "1540 cm³", c: "308 cm³", d: "440 cm³"},
+            q22: {a: "8:12:15", b: "2:4:5", c: "6:8:10", d: "8:10:12"},
+            q23: {a: "(a+b-c)(a+b+c)", b: "(a-b-c)(a-b+c)", c: "(a+b+c)²", d: "(a+b-c)²"},
+            q24: {a: "10", b: "3.6", c: "12", d: "15"},
+            q25: {a: "Rs 12,000", b: "Rs 11,500", c: "Rs 12,500", d: "Rs 12,200"}
+        };
+
+        function submitTest() {
+            document.getElementById('examForm').style.display = 'none';
+            document.getElementById('userInfo').style.display = 'block';
+            clearInterval(timerInterval);
+        }
+
+        function showScore() {
+            const name = document.getElementById('studentName').value.trim();
+            const mobile = document.getElementById('studentMobile').value.trim();
+            const roll = document.getElementById('studentRoll').value.trim();
+            
+            if (!name) {
+                alert('Please enter your full name.');
+                return;
+            }
+            if (!mobile || mobile.length !== 10 || !/^\d+$/.test(mobile)) {
+                alert('Please enter a valid 10-digit mobile number.');
+                return;
+            }
+            if (!roll) {
+                alert('Please enter your roll number.');
+                return;
+            }
+
+            studentData = { name, mobile, roll };
+            document.getElementById('userInfo').style.display = 'none';
+            
+            let score = 0;
+            let incorrect = [];
+            let unattempted = [];
+            let questionsData = {};
+            
+            for (let i = 1; i <= 25; i++) {
+                const q = `q${i}`;
+                const selected = document.querySelector(`input[name="${q}"]:checked`);
+                
+                // Get question text
+                const questionElement = document.querySelector(`[name="${q}"]`).closest('.question');
+                const questionTextElement = questionElement.querySelector('p');
+                let questionText = '';
+                if (questionTextElement) {
+                    questionText = questionTextElement.textContent.replace(`${i}. `, '');
+                }
+                
+                questionsData[q] = {
+                    selected: selected ? selected.value : null,
+                    correct: answerKey[q],
+                    questionText: questionText
+                };
+                
+                if (selected) {
+                    if (selected.value === answerKey[q]) {
+                        score++;
+                    } else {
+                        incorrect.push(i);
+                    }
+                } else {
+                    unattempted.push(i);
+                }
+            }
+            
+            const percentage = ((score / 25) * 100).toFixed(1);
+            
+            document.getElementById('scoreDisplay').textContent = `${score}/25`;
+            document.getElementById('percentageDisplay').textContent = `${percentage}%`;
+            
+            let feedback = `Dear ${name}, `;
+            if (percentage >= 90) feedback += "Outstanding! You have mastered advanced mathematics concepts.";
+            else if (percentage >= 75) feedback += "Excellent performance! Strong conceptual understanding.";
+            else if (percentage >= 60) feedback += "Good work. Review the challenging problems.";
+            else feedback += "Keep practicing. Focus on problem-solving techniques.";
+            feedback += " Teacher Md Seraj Ahmad's feedback: These advanced questions require regular practice.";
+            document.getElementById('feedback').textContent = feedback;
+            
+            let allIncorrect = [...incorrect, ...unattempted].sort((a, b) => a - b);
+            if (allIncorrect.length > 0) {
+                let incorrectHtml = `<p><strong>Total Incorrect/Unattempted: ${allIncorrect.length}</strong></p>`;
+                if (incorrect.length > 0) {
+                    incorrectHtml += `<p><strong>Incorrect Answers:</strong> ${incorrect.join(', ')}</p>`;
+                }
+                if (unattempted.length > 0) {
+                    incorrectHtml += `<p><strong>Unattempted Questions:</strong> ${unattempted.join(', ')}</p>`;
+                }
+                document.getElementById('incorrectQuestions').innerHTML = incorrectHtml;
+                document.getElementById('incorrectList').style.display = 'block';
+            }
+            
+            studentData.score = score;
+            studentData.percentage = percentage;
+            studentData.incorrect = incorrect;
+            studentData.unattempted = unattempted;
+            studentData.allIncorrect = allIncorrect;
+            studentData.feedback = feedback;
+            studentData.correctCount = score;
+            studentData.incorrectCount = allIncorrect.length;
+            studentData.questionsData = questionsData;
+            
+            document.getElementById('answerKey').style.display = 'block';
+            document.getElementById('scoreCard').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        function shareOnWhatsApp() {
+            if (!studentData.name) {
+                alert('Please complete the test first.');
+                return;
+            }
+            
+            const text = `*INTEGRAL SCHOOL PAHLAM SB PUR SAHARSA*
+
+*Advanced Math Test - Class 8*
+
+*Student Name:* ${studentData.name}
+*Score:* ${studentData.score}/25
+*Percentage:* ${studentData.percentage}%
+*Incorrect/Unattempted Questions:* ${studentData.allIncorrect.length > 0 ? studentData.allIncorrect.join(', ') : 'None'}
+*Teacher's Feedback:* Advanced mathematics requires regular practice and conceptual clarity.
+
+────────────────────
+*From:* Md Seraj Ahmad  
+(TGT Math Teacher  
+ISLAMIA +2 High School  
+Simri Bakhtiyarpur, Saharsa)
+
+*Email:* seraj52.sab@gmail.com  
+*Mobile:* 9576739852
+────────────────────
+For any queries, please contact directly.`;
+            
+            const phoneNumber = "919576739852";
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        }
+
+        function generatePDF() {
+            if (!studentData.name) {
+                alert('Please complete the test first.');
+                return;
+            }
+            
+            const downloadBtn = document.querySelector('.download-btn');
+            const originalText = downloadBtn.innerHTML;
+            downloadBtn.innerHTML = '⏳ Generating PDF...';
+            downloadBtn.disabled = true;
+            
+            try {
+                // Create PDF document
+                const doc = new jsPDF('p', 'mm', 'a4');
+                let yPos = 20;
+                const pageWidth = doc.internal.pageSize.width;
+                const pageHeight = doc.internal.pageSize.height;
+                const margin = 15;
+                
+                // Add watermark
+                doc.setTextColor(200, 200, 200);
+                doc.setFontSize(60);
+                doc.text('seraj52.sab@gmail.com', 30, 150, { angle: 45 });
+                doc.setTextColor(0, 0, 0);
+                
+                // Header
+                doc.setFillColor(26, 41, 128);
+                doc.rect(0, 0, pageWidth, 60, 'F');
+                
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(28);
+                doc.text('INTEGRAL SCHOOL PAHLAM', pageWidth/2, 20, { align: 'center' });
+                
+                doc.setFontSize(18);
+                doc.setTextColor(255, 221, 64);
+                doc.text('Simri Bakhtiyarpur Saharsa', pageWidth/2, 30, { align: 'center' });
+                
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(16);
+                doc.text('Advanced Math Test Report - Class 8', pageWidth/2, 40, { align: 'center' });
+                
+                doc.setFontSize(12);
+                doc.text(`Teacher: Md Seraj Ahmad | Email: seraj52.sab@gmail.com | Mobile: 9576739852`, pageWidth/2, 50, { align: 'center' });
+                
+                yPos = 70;
+                
+                // Student Info Box
+                doc.setFillColor(240, 240, 240);
+                doc.roundedRect(margin, yPos, pageWidth - 2*margin, 40, 3, 3, 'F');
+                
+                doc.setTextColor(0, 0, 0);
+                doc.setFontSize(12);
+                doc.text(`Student Name: ${studentData.name}`, margin + 5, yPos + 10);
+                doc.text(`Roll Number: ${studentData.roll}`, margin + 5, yPos + 18);
+                doc.text(`Mobile: ${studentData.mobile}`, pageWidth/2 + 10, yPos + 10);
+                doc.text(`Test Date: ${new Date().toLocaleDateString('en-IN')}`, pageWidth/2 + 10, yPos + 18);
+                
+                yPos += 50;
+                
+                // Score Box
+                doc.setFillColor(38, 208, 206);
+                doc.roundedRect(margin, yPos, pageWidth - 2*margin, 25, 3, 3, 'F');
+                
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(24);
+                doc.text(`Score: ${studentData.score}/25`, margin + 20, yPos + 15);
+                doc.setFontSize(18);
+                doc.text(`Percentage: ${studentData.percentage}%`, pageWidth - margin - 80, yPos + 15);
+                
+                yPos += 35;
+                
+                // Performance Summary
+                doc.setTextColor(26, 41, 128);
+                doc.setFontSize(16);
+                doc.text('Performance Summary:', margin, yPos);
+                yPos += 10;
+                
+                doc.setFontSize(10);
+                doc.setTextColor(0, 0, 0);
+                
+                // Summary boxes
+                const boxWidth = (pageWidth - 2*margin - 15) / 4;
+                const boxHeight = 25;
+                
+                // Total Questions
+                doc.setFillColor(240, 240, 240);
+                doc.roundedRect(margin, yPos, boxWidth, boxHeight, 3, 3, 'F');
+                doc.setTextColor(100, 100, 100);
+                doc.text('Total Questions', margin + boxWidth/2, yPos + 8, { align: 'center' });
+                doc.setTextColor(26, 41, 128);
+                doc.setFontSize(14);
+                doc.text('25', margin + boxWidth/2, yPos + 18, { align: 'center' });
+                
+                // Correct Answers
+                doc.setFillColor(220, 237, 200);
+                doc.roundedRect(margin + boxWidth + 5, yPos, boxWidth, boxHeight, 3, 3, 'F');
+                doc.setTextColor(100, 100, 100);
+                doc.setFontSize(10);
+                doc.text('Correct Answers', margin + boxWidth + 5 + boxWidth/2, yPos + 8, { align: 'center' });
+                doc.setTextColor(40, 167, 69);
+                doc.setFontSize(14);
+                doc.text(studentData.correctCount.toString(), margin + boxWidth + 5 + boxWidth/2, yPos + 18, { align: 'center' });
+                
+                // Incorrect/Unattempted
+                doc.setFillColor(255, 220, 220);
+                doc.roundedRect(margin + 2*boxWidth + 10, yPos, boxWidth, boxHeight, 3, 3, 'F');
+                doc.setTextColor(100, 100, 100);
+                doc.setFontSize(10);
+                doc.text('Incorrect/Unattempted', margin + 2*boxWidth + 10 + boxWidth/2, yPos + 8, { align: 'center' });
+                doc.setTextColor(220, 53, 69);
+                doc.setFontSize(14);
+                doc.text(studentData.incorrectCount.toString(), margin + 2*boxWidth + 10 + boxWidth/2, yPos + 18, { align: 'center' });
+                
+                // Percentage
+                doc.setFillColor(255, 220, 170);
+                doc.roundedRect(margin + 3*boxWidth + 15, yPos, boxWidth, boxHeight, 3, 3, 'F');
+                doc.setTextColor(100, 100, 100);
+                doc.setFontSize(10);
+                doc.text('Percentage', margin + 3*boxWidth + 15 + boxWidth/2, yPos + 8, { align: 'center' });
+                doc.setTextColor(255, 140, 0);
+                doc.setFontSize(14);
+                doc.text(studentData.percentage + '%', margin + 3*boxWidth + 15 + boxWidth/2, yPos + 18, { align: 'center' });
+                
+                yPos += 35;
+                
+                // Teacher's Feedback
+                doc.setTextColor(26, 41, 128);
+                doc.setFontSize(14);
+                doc.text("Teacher's Feedback:", margin, yPos);
+                yPos += 8;
+                
+                doc.setFontSize(11);
+                doc.setTextColor(0, 0, 0);
+                const feedbackLines = doc.splitTextToSize(studentData.feedback, pageWidth - 2*margin);
+                doc.text(feedbackLines, margin, yPos);
+                yPos += feedbackLines.length * 7 + 15;
+                
+                // Questions with Answers
+                doc.addPage();
+                yPos = 20;
+                
+                doc.setTextColor(26, 41, 128);
+                doc.setFontSize(18);
+                doc.text('Questions with Answers:', margin, yPos);
+                yPos += 10;
+                
+                doc.setFontSize(10);
+                doc.setTextColor(0, 0, 0);
+                
+                // Add questions with answers
+                for (let i = 1; i <= 25; i++) {
+                    const q = `q${i}`;
+                    const qData = studentData.questionsData[q];
+                    if (!qData) continue;
+                    
+                    // Check if we need a new page
+                    if (yPos > pageHeight - 50) {
+                        doc.addPage();
+                        yPos = 20;
+                    }
+                    
+                    // Question
+                    doc.setFontSize(11);
+                    doc.setTextColor(26, 41, 128);
+                    const questionText = `Q${i}. ${qData.questionText}`;
+                    const questionLines = doc.splitTextToSize(questionText, pageWidth - 2*margin);
+                    doc.text(questionLines, margin, yPos);
+                    yPos += questionLines.length * 6 + 5;
+                    
+                    // Options
+                    doc.setFontSize(10);
+                    doc.setTextColor(0, 0, 0);
+                    
+                    const options = ['a', 'b', 'c', 'd'];
+                    options.forEach(opt => {
+                        const isCorrect = opt === qData.correct;
+                        const isSelected = opt === qData.selected;
+                        const optionText = `(${opt}) ${optionTexts[q] ? optionTexts[q][opt] : 'Option ' + opt}`;
+                        
+                        // Style based on correctness
+                        if (isCorrect) {
+                            doc.setTextColor(40, 167, 69);
+                            doc.setFont(undefined, 'bold');
+                        } else if (isSelected) {
+                            doc.setTextColor(220, 53, 69);
+                            doc.setFont(undefined, 'bold');
+                        } else {
+                            doc.setTextColor(100, 100, 100);
+                            doc.setFont(undefined, 'normal');
+                        }
+                        
+                        const optionLines = doc.splitTextToSize(optionText, pageWidth - 2*margin - 10);
+                        doc.text(optionLines, margin + 5, yPos);
+                        yPos += optionLines.length * 5 + 3;
+                    });
+                    
+                    // Answer info
+                    doc.setTextColor(40, 167, 69);
+                    doc.setFont(undefined, 'bold');
+                    const answerInfo = `✓ Correct Answer: (${qData.correct})`;
+                    doc.text(answerInfo, margin, yPos);
+                    yPos += 7;
+                    
+                    if (qData.selected) {
+                        const studentAnswerColor = qData.selected === qData.correct ? '40, 167, 69' : '220, 53, 69';
+                        const studentAnswerText = qData.selected === qData.correct ? '✓ Correct' : '✗ Incorrect';
+                        doc.setTextColor(qData.selected === qData.correct ? 40 : 220, 
+                                        qData.selected === qData.correct ? 167 : 53, 
+                                        qData.selected === qData.correct ? 69 : 69);
+                        doc.text(`Your Answer: (${qData.selected}) ${studentAnswerText}`, margin, yPos);
+                    } else {
+                        doc.setTextColor(255, 140, 0);
+                        doc.text('✗ Not Attempted', margin, yPos);
+                    }
+                    
+                    yPos += 15;
+                    doc.setTextColor(0, 0, 0);
+                    doc.setFont(undefined, 'normal');
+                    
+                    // Add separator line
+                    doc.setDrawColor(200, 200, 200);
+                    doc.line(margin, yPos - 2, pageWidth - margin, yPos - 2);
+                    yPos += 5;
+                }
+                
+                // Footer on last page
+                doc.setFontSize(8);
+                doc.setTextColor(100, 100, 100);
+                doc.text('© Integral School Pahlam, Simri Bakhtiyarpur, Saharsa', pageWidth/2, pageHeight - 20, { align: 'center' });
+                doc.text('This document is protected by copyright. Copying is strictly prohibited.', pageWidth/2, pageHeight - 15, { align: 'center' });
+                doc.text(`Generated on: ${new Date().toLocaleString('en-IN')}`, pageWidth/2, pageHeight - 10, { align: 'center' });
+                
+                // Save PDF
+                const fileName = `Advanced_Math_Test_${studentData.name.replace(/\s+/g, '_')}_${studentData.roll}.pdf`;
+                doc.save(fileName);
+                
+            } catch (error) {
+                console.error('PDF Generation Error:', error);
+                alert('Error generating PDF. Please try again.');
+            } finally {
+                downloadBtn.innerHTML = originalText;
+                downloadBtn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
